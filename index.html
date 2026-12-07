@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alishba Rasool – Mathematics, Data Analysis and Machine Learning</title>
+<meta name="description" content="Portfolio of Alishba Rasool, a BS Mathematics student interested in data analysis and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f7fb; --card:#ffffff; --ink:#14213d; --muted:#55627c;
+  --line:#d9e0ee; --accent:#2f5bea; --accent-ink:#ffffff; --grid:#e4e9f4;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Figtree","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0f1626;--card:#172038;--ink:#eaf0ff;--muted:#a3b0cc;--line:#2a3658;--accent:#7b9bff;--accent-ink:#0f1626;--grid:#18223c}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--body);font-size:1.05rem;line-height:1.65;color:var(--ink);background:var(--paper);
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .6em}
+h1{font-size:clamp(2.6rem,9vw,4.8rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,5vw,2.4rem)}
+h3{font-size:1.2rem;margin-bottom:.3em}
+p{margin:0 0 1em;max-width:62ch}
+section{padding:64px 20px;max-width:1000px;margin:0 auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+nav a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--grid)}
+#menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600}
+@media (max-width:760px){
+  #menu-btn{display:block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--paper);
+    border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  nav ul.open{display:flex}
+}
+
+/* Hero: graph-paper background with a fitted line */
+.hero{max-width:none;padding:0;background-image:
+  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;border-bottom:1px solid var(--line)}
+.hero-in{max-width:1000px;margin:0 auto;padding:72px 20px 56px;display:grid;gap:32px;grid-template-columns:1.2fr 1fr;align-items:center}
+@media (max-width:760px){.hero-in{grid-template-columns:1fr;padding-top:48px}}
+.hero p.lead{font-size:1.2rem;color:var(--muted)}
+.plot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.plot svg{width:100%;height:auto;display:block}
+.plot .dot{fill:var(--muted)}
+.plot .fit{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s .3s ease-out forwards}
+.plot .ax{stroke:var(--line);stroke-width:2}
+.plot figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+.eq{font-family:var(--head);font-size:1.3rem;margin:0 0 4px;color:var(--ink)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.plot .fit{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* Buttons */
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+
+/* Facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.fact span{display:block;color:var(--muted);font-size:.9rem}
+.fact strong{font-family:var(--head);font-size:1.15rem}
+
+/* Timeline (education is a real sequence, so it gets a line) */
+.timeline{border-left:3px solid var(--accent);margin:16px 0 0 6px;padding-left:20px}
+.item{margin-bottom:28px}
+.item .when{color:var(--muted);font-size:.95rem;font-weight:500}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+.tags li{background:var(--grid);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
+.card p{color:var(--muted);flex:1}
+.status{align-self:flex-start;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:6px}
+.card a.link{font-weight:600;margin-top:4px}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tool label{display:flex;justify-content:space-between;font-weight:500;margin-top:14px}
+.tool input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.out{margin-top:18px;padding:14px;border-radius:10px;background:var(--grid)}
+.out strong{font-family:var(--head);font-size:1.25rem;display:block}
+.note{font-size:.9rem;color:var(--muted);margin:14px 0 0}
+.fitsvg{width:100%;height:auto;display:block;margin-top:10px}
+.fitsvg .ax{stroke:var(--line);stroke-width:2}
+.fitsvg .pt{fill:var(--muted)}
+.fitsvg .ln{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+ul.goals{padding-left:1.2em;max-width:62ch}
+ul.goals li{margin-bottom:.5em}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">Alishba Rasool</a>
+    <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#try">Try it</a></li>
+        <li><a href="#goals">Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <p style="color:var(--muted);margin-bottom:8px">BS Mathematics student at Bahauddin Zakariya University</p>
+      <h1>Alishba Rasool</h1>
+      <p class="lead">I study mathematics and use programming to solve problems, with a growing interest in data analysis and machine learning.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="cv.pdf">Download CV</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="plot" style="margin:0">
+      <p class="eq">ŷ = θ₀ + θ₁x</p>
+      <svg viewBox="0 0 300 200" role="img" aria-label="Scatter plot with a fitted straight line">
+        <line class="ax" x1="20" y1="180" x2="290" y2="180"/>
+        <line class="ax" x1="20" y1="180" x2="20" y2="10"/>
+        <circle class="dot" cx="45" cy="150" r="4"/><circle class="dot" cx="70" cy="132" r="4"/>
+        <circle class="dot" cx="95" cy="141" r="4"/><circle class="dot" cx="120" cy="110" r="4"/>
+        <circle class="dot" cx="150" cy="100" r="4"/><circle class="dot" cx="175" cy="86" r="4"/>
+        <circle class="dot" cx="205" cy="92" r="4"/><circle class="dot" cx="230" cy="62" r="4"/>
+        <circle class="dot" cx="260" cy="48" r="4"/>
+        <path class="fit" d="M30 158 L275 40"/>
+      </svg>
+      <figcaption>Fitting a model to data: where mathematics meets machine learning.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About</h2>
+  <p>I am a motivated and analytical BS Mathematics undergraduate with a strong foundation in problem-solving, numerical reasoning and computational thinking. I enjoy applying mathematics, programming and data-oriented techniques to practical challenges, and I am eager to keep learning and contribute in a professional environment.</p>
+  <div class="facts">
+    <div class="fact"><span>Degree</span><strong>BS Mathematics</strong></div>
+    <div class="fact"><span>University</span><strong>Bahauddin Zakariya University</strong></div>
+    <div class="fact"><span>Focus</span><strong>Data, ML</strong></div>
+    <div class="fact"><span>CGPA</span><strong>2.76 / 4.00</strong></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="btns" style="margin-top:0">
+    <a class="btn primary" href="cv.pdf">Download CV (PDF)</a>
+  </div>
+  <div class="timeline" style="margin-top:28px">
+    <div class="item">
+      <div class="when">2023 – 2027</div>
+      <h3>Bachelor of Mathematics (4 years)</h3>
+      <p>Bahauddin Zakariya University (BZU), Multan. CGPA 2.76 / 4.00.</p>
+    </div>
+    <div class="item">
+      <div class="when">Science group · 692 marks</div>
+      <h3>Intermediate (Science)</h3>
+      <p>Government Girls Higher Secondary School, Fateh Pur.</p>
+    </div>
+    <div class="item">
+      <div class="when">Science group · 651 marks</div>
+      <h3>Matriculation (Science)</h3>
+      <p>Government Girls Higher Secondary School, Fateh Pur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Programming and databases</h3><ul class="tags"><li>Python</li><li>Java</li><li>MATLAB</li><li>MySQL</li></ul></div>
+    <div><h3>Web and office</h3><ul class="tags"><li>HTML</li><li>Web Technology</li><li>Excel</li><li>PowerPoint</li><li>Networking</li></ul></div>
+    <div><h3>Strengths</h3><ul class="tags"><li>Problem-solving</li><li>Analytical thinking</li><li>Quick learning</li><li>Teamwork</li><li>Communication</li><li>Presentation skills</li><li>Attention to detail</li></ul></div>
+    <div><h3>Languages</h3><ul class="tags"><li>English</li><li>Urdu</li></ul></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="card">
+      <span class="status">Industry project · CCBPL Multan</span>
+      <h3>Expire Waste Risk Prediction</h3>
+      <p>A data-driven project that looks at the risk of products expiring and becoming waste, carried out for industry at CCBPL Multan.</p>
+      <ul class="tags"><li>Data Analysis</li><li>Prediction</li></ul>
+    </article>
+    <article class="card">
+      <span class="status">Live app</span>
+      <h3>Math Learning Hub</h3>
+      <p>A mobile-friendly app for university mathematics, covering Calculus, Linear Algebra, Real Analysis and more.</p>
+      <a class="link" href="https://math-learning-hub-1.ai.studio" target="_blank" rel="noopener">Open the app</a>
+    </article>
+    <article class="card">
+      <span class="status">Live app</span>
+      <h3>PDF Question Answering Chatbot</h3>
+      <p>A chatbot that answers questions about the content of a PDF document.</p>
+      <a class="link" href="https://pdf-question-answering-chatbot.zapier.app" target="_blank" rel="noopener">Try the chatbot</a>
+    </article>
+    <article class="card">
+      <span class="status">May 2026</span>
+      <h3>Smart Student Web Portal</h3>
+      <p>An academic design project for the Web Technology course.</p>
+      <ul class="tags"><li>Web Technology</li><li>HTML</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- TRY IT -->
+<section id="try">
+  <h2>Try it yourself</h2>
+  <p>Two small models you can play with. Move a slider and watch the result change. The numbers are made up for practice.</p>
+  <div class="pair">
+    <div class="card tool">
+      <h3>Will stock expire before it sells?</h3>
+      <label for="stock">Stock on hand <output id="stockV">1200</output></label>
+      <input id="stock" type="range" min="100" max="2000" step="50" value="1200">
+      <label for="sales">Average sales per day <output id="salesV">60</output></label>
+      <input id="sales" type="range" min="10" max="200" step="5" value="60">
+      <label for="days">Days until expiry <output id="daysV">14</output></label>
+      <input id="days" type="range" min="1" max="60" step="1" value="14">
+      <div class="out" aria-live="polite"><strong id="riskMain"></strong><span id="riskSub"></span></div>
+      <p class="note">Simple rule: sales per day × days left, compared with stock.</p>
+    </div>
+    <div class="card tool">
+      <h3>Fit a line to data</h3>
+      <svg class="fitsvg" viewBox="0 0 300 180" role="img" aria-label="Points with an adjustable straight line">
+        <line class="ax" x1="20" y1="160" x2="290" y2="160"/><line class="ax" x1="20" y1="160" x2="20" y2="10"/>
+        <g id="pts"></g><line id="ln" class="ln" x1="0" y1="0" x2="0" y2="0"/>
+      </svg>
+      <label for="slope">Slope <output id="slopeV">0.50</output></label>
+      <input id="slope" type="range" min="0" max="2" step="0.05" value="0.5">
+      <div class="out" aria-live="polite"><strong id="fitMain"></strong><span id="fitSub"></span></div>
+      <p class="note">Least squares picks the slope with the smallest total squared error.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <h2>Career interests</h2>
+  <div class="projects">
+    <article class="card"><h3>Data analysis</h3><p>Turning raw numbers into clear findings people can act on.</p></article>
+    <article class="card"><h3>Machine learning</h3><p>Learning how models find patterns in data, using Python.</p></article>
+    <article class="card"><h3>Mathematical modeling</h3><p>Describing real situations with equations and testing them.</p></article>
+    <article class="card"><h3>Web and technology</h3><p>Building web pages and apps, like my learning hub and chatbot.</p></article>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Let’s connect</h2>
+  <p>I am open to:</p>
+  <div class="projects" style="margin-bottom:8px">
+    <article class="card"><h3>Internships</h3><p>Data, analytics or technology roles where I can learn on real problems.</p></article>
+    <article class="card"><h3>Collaboration</h3><p>Student and academic projects in mathematics, data and web tools.</p></article>
+    <article class="card"><h3>Mentorship</h3><p>Advice from people working in analytics and machine learning.</p></article>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="mailto:alishbarasool9t8@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/alishba-rasool-868241413" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> Alishba Rasool · BS Mathematics, Bahauddin Zakariya University</footer>
+
+<script>
+  var btn=document.getElementById('menu-btn'),menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+  (function(){
+  var $=function(id){return document.getElementById(id)};
+  function risk(){
+    var st=+$('stock').value,sa=+$('sales').value,d=+$('days').value;
+    $('stockV').textContent=st;$('salesV').textContent=sa;$('daysV').textContent=d;
+    var sold=sa*d,waste=Math.max(0,st-sold),pct=Math.round(waste/st*100);
+    var lvl=pct===0?'No expiry risk':pct<10?'Low risk':pct<30?'Medium risk':'High risk';
+    $('riskMain').textContent=lvl+' · '+waste+' units may expire ('+pct+'%)';
+    $('riskSub').textContent='Expected sales before expiry: '+sold+' units.';
+  }
+  ['stock','sales','days'].forEach(function(id){$(id).addEventListener('input',risk)});risk();
+
+  var X=[1,2,3,4,5,6,7,8],Y=[2.1,2.9,4.2,4.8,6.3,6.8,8.4,8.9],n=X.length;
+  var mx=X.reduce(function(a,b){return a+b})/n,my=Y.reduce(function(a,b){return a+b})/n,sxy=0,sxx=0;
+  for(var i=0;i<n;i++){sxy+=(X[i]-mx)*(Y[i]-my);sxx+=(X[i]-mx)*(X[i]-mx)}
+  var best=sxy/sxx;
+  function px(x){return 20+x*30} function py(y){return 160-y*12}
+  var g=$('pts');
+  for(var k=0;k<n;k++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('class','pt');c.setAttribute('cx',px(X[k]));c.setAttribute('cy',py(Y[k]));c.setAttribute('r',4);g.appendChild(c)}
+  function fit(){
+    var m=+$('slope').value;$('slopeV').textContent=m.toFixed(2);
+    var b=my-m*mx,sse=0;
+    for(var i=0;i<n;i++){var e=Y[i]-(m*X[i]+b);sse+=e*e}
+    var l=$('ln');l.setAttribute('x1',px(0.5));l.setAttribute('y1',py(m*0.5+b));
+    l.setAttribute('x2',px(8.5));l.setAttribute('y2',py(m*8.5+b));
+    $('fitMain').textContent='Total squared error: '+sse.toFixed(2);
+    $('fitSub').textContent='Best slope for these points: '+best.toFixed(2)+(Math.abs(m-best)<0.03?'. You found it!':'.');
+  }
+  $('slope').addEventListener('input',fit);fit();
+})();
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
